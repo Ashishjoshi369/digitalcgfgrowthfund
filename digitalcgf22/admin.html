@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – Digital CGF</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a227'/><text x='16' y='23' text-anchor='middle' font-size='16' font-weight='bold' fill='%23040d1a' font-family='Georgia'>C</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">C</div>
+    <div class="nav-name">DIGITAL CGF <span>Admin Console</span></div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link">← Public Site</a>
+    <span class="badge badge-gold" style="font-size:11px">Admin Only</span>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ ADMIN LOGIN ═══ -->
+<div id="adminLogin" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 24px">
+  <div style="width:100%;max-width:420px">
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="font-size:56px;margin-bottom:16px">🔐</div>
+      <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--text-primary)">Admin Console</h1>
+      <p style="font-size:14px;color:var(--text-muted);margin-top:8px">Restricted access · Authorized personnel only</p>
+    </div>
+    <div class="glass-card" style="padding:40px">
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label">Admin Email</label>
+          <input type="email" name="adminEmail" class="form-input" placeholder="admin@digitalcgf.in" value="admin@digitalcgf.in" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" name="adminPass" class="form-input" placeholder="Enter admin password" required />
+          <div style="font-size:12px;color:var(--text-muted);margin-top:5px">Demo password: <code style="background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:4px">admin@cgf2024</code></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Sign In to Console →</button>
+      </form>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:20px">🔒 All admin actions are logged and audited</p>
+  </div>
+</div>
+
+<!-- ═══ ADMIN DASHBOARD ═══ -->
+<div id="adminDashboard" style="display:none">
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div style="padding:0 24px;margin-bottom:20px">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px">Logged in as</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text-primary)">Admin</div>
+        <div style="font-size:12px;color:var(--gold-400);font-family:monospace">admin@digitalcgf.in</div>
+      </div>
+
+      <div class="admin-nav-item active">
+        <span class="admin-icon">📊</span> Dashboard
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">📋</span> All Applications
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">✅</span> Approved
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">⏳</span> Pending Review
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">❌</span> Rejected
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">🏦</span> Lender Reports
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">👥</span> Borrowers
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">🔐</span> Security Log
+      </div>
+      <div class="admin-nav-item">
+        <span class="admin-icon">⚙️</span> Settings
+      </div>
+      <div style="margin-top:auto;padding:16px 24px 0">
+        <button onclick="document.getElementById('adminDashboard').style.display='none';document.getElementById('adminLogin').style.display='flex';" class="btn btn-ghost btn-sm btn-full">
+          🔓 Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <div style="margin-bottom:36px">
+        <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--text-primary);margin-bottom:4px">Operations Dashboard</h1>
+        <p style="font-size:14px;color:var(--text-muted)">Real-time application overview — Digital CGF Customer Growth Fund</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div style="font-size:22px;margin-bottom:8px">📊</div>
+          <div class="admin-stat-value">247</div>
+          <div class="admin-stat-label">Total Applications</div>
+          <div class="admin-stat-change up">↑ 12 this week</div>
+        </div>
+        <div class="admin-stat-card">
+          <div style="font-size:22px;margin-bottom:8px">✅</div>
+          <div class="admin-stat-value">183</div>
+          <div class="admin-stat-label">Approved</div>
+          <div class="admin-stat-change up">↑ 74.1% approval rate</div>
+        </div>
+        <div class="admin-stat-card">
+          <div style="font-size:22px;margin-bottom:8px">⏳</div>
+          <div class="admin-stat-value">41</div>
+          <div class="admin-stat-label">Pending Review</div>
+          <div class="admin-stat-change" style="color:var(--text-muted)">Avg 2.3 days to decision</div>
+        </div>
+        <div class="admin-stat-card">
+          <div style="font-size:22px;margin-bottom:8px">💰</div>
+          <div class="admin-stat-value">₹4.2Cr</div>
+          <div class="admin-stat-label">Total Facilitated</div>
+          <div class="admin-stat-change up">↑ ₹38L this month</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <input type="text" id="adminSearch" class="form-input" placeholder="🔍  Search by name, reference, email, or status…" style="padding:11px 18px" />
+        </div>
+        <select class="form-select" style="width:180px;padding:11px 44px 11px 18px">
+          <option>All Lenders</option>
+          <option>IDFC FIRST Bank</option>
+          <option>Aditya Birla Finance</option>
+          <option>SMFG India Credit</option>
+          <option>Muthoot Finance</option>
+        </select>
+        <select class="form-select" style="width:160px;padding:11px 44px 11px 18px">
+          <option>All Statuses</option>
+          <option>Approved</option>
+          <option>Pending</option>
+          <option>Under Review</option>
+          <option>Rejected</option>
+        </select>
+        <button class="btn btn-outline btn-sm">Export CSV</button>
+      </div>
+
+      <!-- Applications Table -->
+      <div style="border-radius:var(--radius-lg);background:var(--glass-bg);border:1px solid var(--glass-border);overflow:hidden">
+        <table class="applications-table">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Reference</th>
+              <th>Amount</th>
+              <th>Lender</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="app-row">
+              <td><div class="table-name">Rajesh Kumar</div><div style="font-size:12px;color:var(--text-muted)">rajesh@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-001</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹5,00,000</td>
+              <td>IDFC FIRST Bank</td>
+              <td style="font-size:13px;color:var(--text-muted)">15 Apr 2024</td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Approved</option>
+                  <option>Under Review</option>
+                  <option>Pending</option>
+                  <option>Rejected</option>
+                </select>
+              </td>
+            </tr>
+            <tr class="app-row">
+              <td><div class="table-name">Priya Sharma</div><div style="font-size:12px;color:var(--text-muted)">priya@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-002</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹3,50,000</td>
+              <td>Aditya Birla Finance</td>
+              <td style="font-size:13px;color:var(--text-muted)">18 Apr 2024</td>
+              <td><span class="badge badge-pending">Under Review</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Under Review</option>
+                  <option>Approved</option>
+                  <option>Pending</option>
+                  <option>Rejected</option>
+                </select>
+              </td>
+            </tr>
+            <tr class="app-row">
+              <td><div class="table-name">Amit Patel</div><div style="font-size:12px;color:var(--text-muted)">amit@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-003</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹2,00,000</td>
+              <td>SMFG India Credit</td>
+              <td style="font-size:13px;color:var(--text-muted)">19 Apr 2024</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Pending</option>
+                  <option>Approved</option>
+                  <option>Under Review</option>
+                  <option>Rejected</option>
+                </select>
+              </td>
+            </tr>
+            <tr class="app-row">
+              <td><div class="table-name">Neha Verma</div><div style="font-size:12px;color:var(--text-muted)">neha@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-004</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹7,50,000</td>
+              <td>IDFC FIRST Bank</td>
+              <td style="font-size:13px;color:var(--text-muted)">20 Apr 2024</td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Approved</option>
+                  <option>Under Review</option>
+                  <option>Pending</option>
+                  <option>Rejected</option>
+                </select>
+              </td>
+            </tr>
+            <tr class="app-row">
+              <td><div class="table-name">Suresh Menon</div><div style="font-size:12px;color:var(--text-muted)">suresh@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-005</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹1,20,000</td>
+              <td>Muthoot Finance</td>
+              <td style="font-size:13px;color:var(--text-muted)">20 Apr 2024</td>
+              <td><span class="badge badge-error">Rejected</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Rejected</option>
+                  <option>Approved</option>
+                  <option>Under Review</option>
+                  <option>Pending</option>
+                </select>
+              </td>
+            </tr>
+            <tr class="app-row">
+              <td><div class="table-name">Kavya Reddy</div><div style="font-size:12px;color:var(--text-muted)">kavya@email.com</div></td>
+              <td><div class="table-ref">CGF-2024-006</div></td>
+              <td style="color:var(--gold-300);font-weight:600">₹4,80,000</td>
+              <td>Aditya Birla Finance</td>
+              <td style="font-size:13px;color:var(--text-muted)">20 Apr 2024</td>
+              <td><span class="badge badge-pending">Under Review</span></td>
+              <td>
+                <select class="status-select" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.15);border-radius:6px;color:var(--text-secondary);font-size:12px;padding:5px 10px;cursor:pointer">
+                  <option>Under Review</option>
+                  <option>Approved</option>
+                  <option>Pending</option>
+                  <option>Rejected</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--text-muted)">
+        <span>Showing 6 of 247 applications</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm">← Previous</button>
+          <button class="btn btn-ghost btn-sm" style="background:rgba(201,162,39,0.1);border-color:rgba(201,162,39,0.2);color:var(--gold-300)">1</button>
+          <button class="btn btn-ghost btn-sm">2</button>
+          <button class="btn btn-ghost btn-sm">3</button>
+          <button class="btn btn-ghost btn-sm">Next →</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats Bottom -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px">
+        <div class="glass-card" style="padding:24px">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Lender Distribution</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>IDFC FIRST</span><span style="color:var(--gold-300);font-weight:600">38%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:2px"><div style="width:38%;height:100%;background:var(--gold-400);border-radius:2px"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Aditya Birla</span><span style="color:var(--gold-300);font-weight:600">27%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:2px"><div style="width:27%;height:100%;background:var(--gold-400);border-radius:2px"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>SMFG</span><span style="color:var(--gold-300);font-weight:600">22%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:2px"><div style="width:22%;height:100%;background:var(--gold-400);border-radius:2px"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Muthoot</span><span style="color:var(--gold-300);font-weight:600">13%</span></div>
+            <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:2px"><div style="width:13%;height:100%;background:var(--gold-400);border-radius:2px"></div></div>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:24px">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Employment Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Salaried</span><span style="color:var(--text-primary);font-weight:600">62%</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Self Employed</span><span style="color:var(--text-primary);font-weight:600">18%</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Business Owner</span><span style="color:var(--text-primary);font-weight:600">12%</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span>Freelancer</span><span style="color:var(--text-primary);font-weight:600">8%</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:24px">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">System Status</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px"><span>Platform</span><span class="badge badge-success" style="font-size:10px">Operational</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px"><span>SSL Certificate</span><span class="badge badge-success" style="font-size:10px">Valid</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px"><span>Lender API</span><span class="badge badge-success" style="font-size:10px">Connected</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px"><span>Camera Module</span><span class="badge badge-success" style="font-size:10px">Active</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+</div><!-- /adminDashboard -->
+
+<script src="app.js"></script>
+</body>
+</html>
